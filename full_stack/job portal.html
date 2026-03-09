@@ -1,90 +1,821 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Job Portal - Naukri Style</title>
-</head>
+<meta charset="UTF-8">
+<title>Job Portal</title>
 
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* GLOBAL */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #eef2f7;
+  color: #333;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  color: white;
+  background: #2196f3;
+  border-radius: 6px;
+  padding: 10px 24px;
+  transition: 0.25s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* NAVBAR */
+.navbar {
+  background: white;
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+}
+
+.navbar span {
+  margin: 0 12px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.navbar span:hover {
+  color: #2196f3;
+}
+
+/* POST JOB BUTTON */
+.post-job-btn {
+  background: #4caf50;
+  padding: 10px 20px;
+  font-weight: 500;
+}
+
+.post-job-btn:hover {
+  background: #45a049;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: white;
+  margin: 5% auto;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #666;
+}
+
+.close:hover {
+  color: #333;
+}
+
+/* FORM STYLES */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #2196f3;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.btn-cancel {
+  background: #f44336;
+}
+
+.btn-cancel:hover {
+  background: #da190b;
+}
+
+.btn-submit {
+  background: #4caf50;
+}
+
+.btn-submit:hover {
+  background: #45a049;
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-update {
+  background: #ff9800;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.btn-update:hover {
+  background: #e68900;
+}
+
+.btn-delete {
+  background: #f44336;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.btn-delete:hover {
+  background: #da190b;
+}
+
+.btn-apply {
+  background: #2196f3;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.btn-apply:hover {
+  background: #1976d2;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(120deg, #2196f3, #5fa9ff);
+  color: white;
+  padding: 60px 30px;
+  margin: 30px auto;
+  border-radius: 14px;
+  text-align: center;
+  max-width: 1200px;
+}
+
+.search-box {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-box input {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: none;
+  width: 220px;
+}
+
+/* SECTIONS */
+.section,
+.companies {
+  background: white;
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 14px;
+  max-width: 1200px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+/* JOB CARDS */
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  border-radius: 10px;
+  margin-top: 15px;
+  border: 1px solid #eee;
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.job-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.job-logo {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+  padding: 6px;
+  border: 1px solid #ddd;
+}
+
+/* COMPANY GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.company-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  transition: 0.25s;
+}
+
+.company-box img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.company-box:hover {
+  background: #2196f3;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+</style>
+
+</head>
 <body>
 
 <!-- NAVBAR -->
-<table width="100%" border="0">
-<tr>
-    <td><h2>Naukri Clone</h2></td>
-    <td align="right">
-        <b>Home</b> |
-        <b>Jobs</b> |
-        <b>Companies</b> |
-        <b>Login</b> |
-        <b>Register</b>
-    </td>
-</tr>
-</table>
+<div class="navbar">
+  <h2>Job Portal</h2>
+  <div>
+    <span>Home</span>
+    <span>Jobs</span>
+    <span>Companies</span>
+    <span>Login</span>
+    <span>Register</span>
+    <button class="post-job-btn" onclick="openPostJobModal()">Post Job</button>
+  </div>
+</div>
 
-<hr>
+<!-- HERO -->
+<div class="hero">
+  <h1>Find Your Dream Job</h1>
+  <p>Search among thousands of opportunities</p>
 
-<!-- HERO SECTION -->
-<center>
-    <h1>Find Your Dream Job</h1>
-    <p>Search among thousands of jobs</p>
-
-    <input type="text" placeholder="Skills, Designation">
-    <input type="text" placeholder="Location">
-    <button>Search Jobs</button>
-</center>
-
-<hr>
+  <div class="search-box">
+    <input type="text" id="jobTitle" placeholder="Skills, Designation">
+    <input type="text" id="location" placeholder="Location">
+    <select id="jobType">
+      <option value="">Job Type</option>
+      <option value="full-time">Full Time</option>
+      <option value="part-time">Part Time</option>
+      <option value="contract">Contract</option>
+      <option value="remote">Remote</option>
+    </select>
+    <select id="experience">
+      <option value="">Experience Level</option>
+      <option value="0-2">0-2 Years</option>
+      <option value="2-5">2-5 Years</option>
+      <option value="5-10">5-10 Years</option>
+      <option value="10+">10+ Years</option>
+    </select>
+    <button onclick="searchJobs()">Search Jobs</button>
+    <button onclick="clearFilters()">Clear</button>
+  </div>
+</div>
 
 <!-- JOB SECTION -->
-<h2>Latest Jobs</h2>
+<div class="section">
+  <h2>Latest Jobs</h2>
 
-<table width="100%" border="1" cellpadding="10">
-<tr>
-    <td>
+  <div class="card">
+    <div class="job-info">
+      <img src="https://i.pinimg.com/564x/05/43/29/054329d9f175094c212a2552a6081dff.jpg" class="job-logo">
+      <div>
         <h3>Software Developer</h3>
         <p>TCS • 2-5 Years • Bangalore</p>
-    </td>
-    <td align="right">
-        <button>Apply</button>
-    </td>
-</tr>
+      </div>
+    </div>
+    <button>Apply</button>
+  </div>
 
-<tr>
-    <td>
+  <div class="card">
+    <div class="job-info">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQMhYuMbA0YMCa1hNHoCZRPjswt6-6AXCb2A&s" class="job-logo">
+      <div>
         <h3>Web Designer</h3>
         <p>Infosys • 1-3 Years • Pune</p>
-    </td>
-    <td align="right">
-        <button>Apply</button>
-    </td>
-</tr>
+      </div>
+    </div>
+    <button>Apply</button>
+  </div>
 
-<tr>
-    <td>
+  <div class="card">
+    <div class="job-info">
+      <img src="https://images.livemint.com/rf/Image-621x414/LiveMint/Period2/2017/05/05/Photos/Processed/wiprologo-kXmF--621x414@LiveMint.jpg" class="job-logo">
+      <div>
         <h3>Data Analyst</h3>
         <p>Wipro • 0-2 Years • Delhi</p>
-    </td>
-    <td align="right">
-        <button>Apply</button>
-    </td>
-</tr>
-</table>
+      </div>
+    </div>
+    <button>Apply</button>
+  </div>
 
-<br>
+  <div class="card">
+    <div class="job-info">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCQa8maieAU66hmRa1Y5CTjXUyL7dMXVX63A&s" class="job-logo">
+      <div>
+        <h3>Full Stack Developer</h3>
+        <p>Accenture • 3-6 Years • Hyderabad</p>
+      </div>
+    </div>
+    <button>Apply</button>
+  </div>
+
+</div>
+
+<!-- POST JOB MODAL -->
+<div id="postJobModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closePostJobModal()">&times;</span>
+    <h2 id="modalTitle">Post New Job</h2>
+    <form id="jobForm" onsubmit="saveJob(event)">
+      <div class="form-group">
+        <label for="jobTitleInput">Job Title*</label>
+        <input type="text" id="jobTitleInput" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="companyInput">Company*</label>
+        <input type="text" id="companyInput" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="locationInput">Location*</label>
+        <input type="text" id="locationInput" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="experienceInput">Experience Level*</label>
+        <select id="experienceInput" required>
+          <option value="">Select Experience</option>
+          <option value="0-2">0-2 Years</option>
+          <option value="2-5">2-5 Years</option>
+          <option value="5-10">5-10 Years</option>
+          <option value="10+">10+ Years</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="jobTypeInput">Job Type*</label>
+        <select id="jobTypeInput" required>
+          <option value="">Select Job Type</option>
+          <option value="full-time">Full Time</option>
+          <option value="part-time">Part Time</option>
+          <option value="contract">Contract</option>
+          <option value="remote">Remote</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="logoInput">Company Logo URL</label>
+        <input type="url" id="logoInput" placeholder="https://example.com/logo.jpg">
+      </div>
+      
+      <div class="form-group">
+        <label for="descriptionInput">Job Description</label>
+        <textarea id="descriptionInput" placeholder="Enter job description..."></textarea>
+      </div>
+      
+      <div class="form-buttons">
+        <button type="button" class="btn-cancel" onclick="closePostJobModal()">Cancel</button>
+        <button type="submit" class="btn-submit">Post Job</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <!-- COMPANIES -->
-<h2>Top Companies</h2>
+<div class="companies">
+  <h2>Top Companies</h2>
 
-<table width="100%" border="1" cellpadding="15">
-<tr align="center">
-    <td>TCS</td>
-    <td>Infosys</td>
-    <td>Wipro</td>
-    <td>Google</td>
-    <td>Amazon</td>
-    <td>Microsoft</td>
-</tr>
-</table>
+  <div class="grid">
 
-<hr>
+    <div class="company-box">
+      <img src="https://i.pinimg.com/564x/05/43/29/054329d9f175094c212a2552a6081dff.jpg">
+      <span>TCS</span>
+    </div>
+
+    <div class="company-box">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqwHr5rXOV412cfLZXvqBiBiWNJJy_AIpfMQ&s">
+      <span>Infosys</span>
+    </div>
+
+    <div class="company-box">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuRKmtjAiM9SvneSbvgD2BdwI_VfXRqJ-nqA&s">
+      <span>Wipro</span>
+    </div>
+
+    <div class="company-box">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnsOsKYLc1HIt44m97SBW7YLlCqSNV8Qrp0Q&s">
+      <span>Google</span>
+    </div>
+
+    <div class="company-box">
+      <img src="https://1000logos.net/wp-content/uploads/2016/10/Amazon-logo-meaning.jpg">
+      <span>Amazon</span>
+    </div>
+
+    <div class="company-box">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0LnDYBaUFCBj2hvQqKZkCwjCZZFXalvd3OA&s">
+      <span>Microsoft</span>
+    </div>
+
+    <div class="company-box">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5Suynr8gGcgy1RSdnIZwrVZcRvoN1c-nI7g&s">
+      <span>IBM</span>
+    </div>
+
+    <div class="company-box">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQszCUovhqzglSczyWYVkeuQthyQ_AwVX1zxw&s">
+      <span>Cognizant</span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Sample job data
+const jobsData = [
+    {
+        id: 1,
+        title: "Software Developer",
+        company: "TCS",
+        experience: "2-5 Years",
+        location: "Bangalore",
+        type: "full-time",
+        logo: "https://i.pinimg.com/564x/05/43/29/054329d9f175094c212a2552a6081dff.jpg"
+    },
+    {
+        id: 2,
+        title: "Web Designer",
+        company: "Infosys",
+        experience: "1-3 Years",
+        location: "Pune",
+        type: "full-time",
+        logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQMhYuMbA0YMCa1hNHoCZRPjswt6-6AXCb2A&s"
+    },
+    {
+        id: 3,
+        title: "Data Analyst",
+        company: "Wipro",
+        experience: "0-2 Years",
+        location: "Delhi",
+        type: "full-time",
+        logo: "https://images.livemint.com/rf/Image-621x414/LiveMint/Period2/2017/05/05/Photos/Processed/wiprologo-kXmF--621x414@LiveMint.jpg"
+    },
+    {
+        id: 4,
+        title: "Full Stack Developer",
+        company: "Accenture",
+        experience: "3-6 Years",
+        location: "Hyderabad",
+        type: "full-time",
+        logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCQa8maieAU66hmRa1Y5CTjXUyL7dMXVX63A&s"
+    },
+    {
+        id: 5,
+        title: "Frontend Developer",
+        company: "Google",
+        experience: "5-10 Years",
+        location: "Mountain View",
+        type: "full-time",
+        logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnsOsKYLc1HIt44m97SBW7YLlCqSNV8Qrp0Q&s"
+    },
+    {
+        id: 6,
+        title: "Backend Engineer",
+        company: "Amazon",
+        experience: "2-5 Years",
+        location: "Seattle",
+        type: "remote",
+        logo: "https://1000logos.net/wp-content/uploads/2016/10/Amazon-logo-meaning.jpg"
+    },
+    {
+        id: 7,
+        title: "DevOps Engineer",
+        company: "Microsoft",
+        experience: "5-10 Years",
+        location: "Redmond",
+        type: "full-time",
+        logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0LnDYBaUFCBj2hvQqKZkCwjCZZFXalvd3OA&s"
+    },
+    {
+        id: 8,
+        title: "Mobile Developer",
+        company: "IBM",
+        experience: "2-5 Years",
+        location: "Bangalore",
+        type: "contract",
+        logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5Suynr8gGcgy1RSdnIZwrVZcRvoN1c-nI7g&s"
+    },
+    {
+        id: 9,
+        title: "UI/UX Designer",
+        company: "Cognizant",
+        experience: "0-2 Years",
+        location: "Chennai",
+        type: "full-time",
+        logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQszCUovhqzglSczyWYVkeuQthyQ_AwVX1zxw&s"
+    },
+    {
+        id: 10,
+        title: "Data Scientist",
+        company: "TCS",
+        experience: "5-10 Years",
+        location: "Mumbai",
+        type: "remote",
+        logo: "https://i.pinimg.com/564x/05/43/29/054329d9f175094c212a2552a6081dff.jpg"
+    }
+];
+
+let currentJobs = [...jobsData];
+let editingJobId = null;
+
+// Search jobs function
+function searchJobs() {
+    const jobTitle = document.getElementById('jobTitle').value.toLowerCase();
+    const location = document.getElementById('location').value.toLowerCase();
+    const jobType = document.getElementById('jobType').value;
+    const experience = document.getElementById('experience').value;
+    
+    const filteredJobs = currentJobs.filter(job => {
+        const titleMatch = !jobTitle || job.title.toLowerCase().includes(jobTitle);
+        const locationMatch = !location || job.location.toLowerCase().includes(location);
+        const typeMatch = !jobType || job.type === jobType;
+        const experienceMatch = !experience || job.experience === experience;
+        
+        return titleMatch && locationMatch && typeMatch && experienceMatch;
+    });
+    
+    displayJobs(filteredJobs);
+}
+
+// Display jobs function
+function displayJobs(jobs) {
+    const jobSection = document.querySelector('.section');
+    const existingCards = jobSection.querySelectorAll('.card');
+    
+    // Remove existing job cards (keep the h2)
+    existingCards.forEach(card => card.remove());
+    
+    if (jobs.length === 0) {
+        jobSection.innerHTML += '<p style="text-align: center; color: #666; margin-top: 20px;">No jobs found matching your criteria.</p>';
+        return;
+    }
+    
+    jobs.forEach(job => {
+        const jobCard = createJobCard(job);
+        jobSection.appendChild(jobCard);
+    });
+}
+
+// Create job card element
+function createJobCard(job) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+        <div class="job-info">
+            <img src="${job.logo}" class="job-logo" alt="${job.company}">
+            <div>
+                <h3>${job.title}</h3>
+                <p>${job.company} • ${job.experience} • ${job.location}</p>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="btn-apply" onclick="applyForJob(${job.id})">Apply</button>
+            <button class="btn-update" onclick="editJob(${job.id})">Update</button>
+            <button class="btn-delete" onclick="deleteJob(${job.id})">Delete</button>
+        </div>
+    `;
+    return card;
+}
+
+// Apply for job function
+function applyForJob(jobId) {
+    const job = currentJobs.find(j => j.id === jobId);
+    if (job) {
+        alert(`Application submitted for ${job.title} at ${job.company}!\n\nWe'll contact you soon.`);
+    }
+}
+
+// Clear filters function
+function clearFilters() {
+    document.getElementById('jobTitle').value = '';
+    document.getElementById('location').value = '';
+    document.getElementById('jobType').value = '';
+    document.getElementById('experience').value = '';
+    displayJobs(currentJobs);
+}
+
+// Add real-time search functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInputs = ['jobTitle', 'location', 'jobType', 'experience'];
+    
+    searchInputs.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.addEventListener('input', debounce(searchJobs, 300));
+        }
+    });
+    
+    // Initial display
+    displayJobs(currentJobs);
+});
+
+// Debounce function for real-time search
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// MODAL FUNCTIONS
+function openPostJobModal() {
+    document.getElementById('postJobModal').style.display = 'block';
+    document.getElementById('modalTitle').textContent = 'Post New Job';
+    document.getElementById('jobForm').reset();
+    editingJobId = null;
+}
+
+function closePostJobModal() {
+    document.getElementById('postJobModal').style.display = 'none';
+    document.getElementById('jobForm').reset();
+    editingJobId = null;
+}
+
+// CRUD OPERATIONS
+function saveJob(event) {
+    event.preventDefault();
+    
+    const jobData = {
+        title: document.getElementById('jobTitleInput').value,
+        company: document.getElementById('companyInput').value,
+        location: document.getElementById('locationInput').value,
+        experience: document.getElementById('experienceInput').value,
+        type: document.getElementById('jobTypeInput').value,
+        logo: document.getElementById('logoInput').value || 'https://via.placeholder.com/55x55?text=LOGO',
+        description: document.getElementById('descriptionInput').value
+    };
+    
+    if (editingJobId) {
+        // Update existing job
+        const jobIndex = currentJobs.findIndex(job => job.id === editingJobId);
+        if (jobIndex !== -1) {
+            currentJobs[jobIndex] = { ...currentJobs[jobIndex], ...jobData };
+            alert('Job updated successfully!');
+        }
+    } else {
+        // Add new job
+        const newJob = {
+            id: Math.max(...currentJobs.map(job => job.id), 0) + 1,
+            ...jobData
+        };
+        currentJobs.push(newJob);
+        alert('Job posted successfully!');
+    }
+    
+    closePostJobModal();
+    displayJobs(currentJobs);
+}
+
+function editJob(jobId) {
+    const job = currentJobs.find(j => j.id === jobId);
+    if (job) {
+        editingJobId = jobId;
+        document.getElementById('modalTitle').textContent = 'Update Job';
+        document.getElementById('jobTitleInput').value = job.title;
+        document.getElementById('companyInput').value = job.company;
+        document.getElementById('locationInput').value = job.location;
+        document.getElementById('experienceInput').value = job.experience;
+        document.getElementById('jobTypeInput').value = job.type;
+        document.getElementById('logoInput').value = job.logo !== 'https://via.placeholder.com/55x55?text=LOGO' ? job.logo : '';
+        document.getElementById('descriptionInput').value = job.description || '';
+        document.getElementById('postJobModal').style.display = 'block';
+    }
+}
+
+function deleteJob(jobId) {
+    if (confirm('Are you sure you want to delete this job?')) {
+        currentJobs = currentJobs.filter(job => job.id !== jobId);
+        displayJobs(currentJobs);
+        alert('Job deleted successfully!');
+    }
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('postJobModal');
+    if (event.target === modal) {
+        closePostJobModal();
+    }
+}
+</script>
+
 </body>
 </html>
